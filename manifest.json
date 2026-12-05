@@ -1,12 +1,12 @@
 {
   "schemaVersion": 1,
-  "version": "20261203T191953284Z-4c9264ce0d7f",
-  "generatedAt": "2026-12-03T19:19:53.284Z",
+  "version": "20261205T003808550Z-c29d8b0d8ad6",
+  "generatedAt": "2026-12-05T00:38:08.550Z",
   "source": {
-    "path": "sources/4c9264ce0d7f4926698f10955f516c0f9c6af27e6f4758e9bf975f4b4d7bdd6c.js",
-    "sha256": "4c9264ce0d7f4926698f10955f516c0f9c6af27e6f4758e9bf975f4b4d7bdd6c",
-    "sha1": "937528e959b2be7c3fbff8d52c0150655ea6119d",
-    "bytes": 3392777
+    "path": "sources/c29d8b0d8ad659c225e88d125f44e7a10be3f6bf18a534b9500732924018373d.js",
+    "sha256": "c29d8b0d8ad659c225e88d125f44e7a10be3f6bf18a534b9500732924018373d",
+    "sha1": "13956cec76bb8c3bda24bb86610690f7a9342955",
+    "bytes": 3275361
   },
   "capabilities": {
     "kg": [
@@ -91,7 +91,7 @@
       }
     ],
     "check": "musicUrl + HTTP GET audio magic",
-    "testedAt": "2026-12-03T19:19:53.284Z",
+    "testedAt": "2026-12-05T00:38:08.550Z",
     "aggregateSamples": [
       {
         "platform": "kg",
@@ -142,11 +142,11 @@
   },
   "upstreams": [
     {
-      "repository": "cdyUuu/lx-music-xinghai-source",
-      "commit": "6bcf8fee517c5d57d011baa392763d5274e70ef9",
-      "path": "xinghai-music-sourcev2.3.12.js",
-      "sha256": "79beb3d75be7d7a6bcf72dd903a58524c9547c5c859648f3cca0c1d8e1fd2c97",
-      "updatedAt": "2026-08-24T09:50:23Z"
+      "repository": "tfappstore/lx-music-source",
+      "commit": "b241e2afba08eb8c761922e7bd372c220aed81c2",
+      "path": "jiexiang/latest.js",
+      "sha256": "46a151119f72e2b04e7fa1a42baf2208f82be5d94c0c1b580eab5b23e754149d",
+      "updatedAt": "2026-12-01T06:08:36Z"
     },
     {
       "repository": "moxi5445/lx-music-cloud",
@@ -163,11 +163,25 @@
       "updatedAt": "2026-10-26T14:16:41Z"
     },
     {
-      "repository": "hwxlikemi/lxs",
-      "commit": "8df82375284b4725d8bfa9c6e8d3230f1c40f735",
-      "path": "统一音乐源.js",
-      "sha256": "a18bdd58fd3f5e26d00c8c18d7b0825367f54a1c01bb8f8321ac7f5d374f1a7c",
-      "updatedAt": "2026-05-02T07:51:47Z"
+      "repository": "pdone/lx-music-source",
+      "commit": "93180606305fb2577edb24c8de091dbbb03c0247",
+      "path": "hyw/latest.js",
+      "sha256": "0f48bdab4205e4423397f970b926565085a5af4f3b8a8a19f4cdc0e755647cd5",
+      "updatedAt": "2026-10-29T04:57:19Z"
+    },
+    {
+      "repository": "pdone/lx-music-source",
+      "commit": "93180606305fb2577edb24c8de091dbbb03c0247",
+      "path": "feichangdao/latest.js",
+      "sha256": "49486cab064e64d5ad63723e670c44ee55eadadcc790ccf493351fbde64284d7",
+      "updatedAt": "2026-11-08T06:47:37Z"
+    },
+    {
+      "repository": "cdyUuu/lx-music-xinghai-source",
+      "commit": "6bcf8fee517c5d57d011baa392763d5274e70ef9",
+      "path": "xinghai-music-sourcev2.3.12.js",
+      "sha256": "79beb3d75be7d7a6bcf72dd903a58524c9547c5c859648f3cca0c1d8e1fd2c97",
+      "updatedAt": "2026-08-24T09:50:23Z"
     },
     {
       "repository": "moxi5445/lx-music-cloud",
@@ -184,6 +198,13 @@
       "updatedAt": "2026-10-29T04:57:19Z"
     },
     {
+      "repository": "ShaneLee-9/lx-music-source-merge",
+      "commit": "c2bb912ebcb7b2abbe278e8db0125385f96a79d4",
+      "path": "checked/xinghai-music-sourcev2.3.20.js",
+      "sha256": "b21de3a45a2b41ecfba8640bb3018effb0ad054e6bd1da71473e5a46f603a94d",
+      "updatedAt": "2026-12-04T02:17:53Z"
+    },
+    {
       "repository": "moophy/lx-music-source",
       "commit": "ea9a39a97ed12761925b86b7164382545c856d1a",
       "path": "sources/appx64/Appx64 Clear Music.js",
@@ -191,32 +212,18 @@
       "updatedAt": "2026-11-24T12:56:56Z"
     },
     {
-      "repository": "pdone/lx-music-source",
-      "commit": "93180606305fb2577edb24c8de091dbbb03c0247",
-      "path": "qingliang/latest.js",
-      "sha256": "f5d589c4ebe583800b25fe12e35dfd4f807f1758bfbea83054df4b9a4f95aa29",
-      "updatedAt": "2026-11-08T06:47:37Z"
-    },
-    {
-      "repository": "ycy119744220/lx-music-source",
-      "commit": "c659e8633628b876ca07890f8eaf2d8aa9422224",
+      "repository": "max5h/lx-music-source",
+      "commit": "8f58083b9b3bc180b5a217053fea58dec60e5adc",
       "path": "qdy/latest.js",
       "sha256": "213f73232562b528826dd97601e74212b517014e06fd614b28d8d8aa0dda400c",
       "updatedAt": "2026-09-14T02:45:34Z"
     },
     {
-      "repository": "ycy119744220/lx-music-source",
-      "commit": "c659e8633628b876ca07890f8eaf2d8aa9422224",
+      "repository": "max5h/lx-music-source",
+      "commit": "8f58083b9b3bc180b5a217053fea58dec60e5adc",
       "path": "xinghai/latest.js",
       "sha256": "807d6157e4fd7cdd05b8727efd73778b54a3b05a0b5e4c6bb28dedc0668e94e9",
       "updatedAt": "2026-10-19T13:57:54Z"
-    },
-    {
-      "repository": "tfappstore/lx-music-source",
-      "commit": "b241e2afba08eb8c761922e7bd372c220aed81c2",
-      "path": "aya/latest.js",
-      "sha256": "a72f8a06e6aedc5ec822ed3152deb15809408849c8089f559d24984d966deab9",
-      "updatedAt": "2026-12-01T06:08:36Z"
     },
     {
       "repository": "hwxlikemi/lxs",
@@ -235,9 +242,9 @@
     {
       "repository": "tfappstore/lx-music-source",
       "commit": "b241e2afba08eb8c761922e7bd372c220aed81c2",
-      "path": "jiexiang/latest.js",
-      "sha256": "46a151119f72e2b04e7fa1a42baf2208f82be5d94c0c1b580eab5b23e754149d",
-      "updatedAt": "2026-12-01T06:08:36Z"
+      "path": "heimusic/latest.js",
+      "sha256": "cd87938c782444dbb238d21b1f3f1a88a59c16e2905d3ed41e8a65c49dc77b62",
+      "updatedAt": "2026-12-01T03:01:22Z"
     },
     {
       "repository": "guoyue2010/lxmusic-",
@@ -245,13 +252,6 @@
       "path": "V260907/(推荐)裤佬SVIP音源（酷狗挂了）.js",
       "sha256": "7ba2ca2c4b5ec2b0931f1a4f7f542a19e844f40f2765b661d0aee3b38e63ad4a",
       "updatedAt": "2026-09-07T06:57:38Z"
-    },
-    {
-      "repository": "ShaneLee-9/lx-music-source-merge",
-      "commit": "e5146bc8e9df93b0fc4d1701c512781e4f80ea33",
-      "path": "checked/lx-玉宁熙1.2.5.js",
-      "sha256": "5dd4752c16c17f7bab45dccf87dcd3f3c2a6e251e62bad68bde9554bfd275f79",
-      "updatedAt": "2026-10-08T07:53:23Z"
     },
     {
       "repository": "guoyue2010/lxmusic-",
@@ -262,14 +262,14 @@
     },
     {
       "repository": "6m7924wnwt-oss/wow-origin",
-      "commit": "d4b52a6a0e44f67df5dfefbaebac66c0ffc464ee",
-      "path": "public/aya-source.js",
-      "sha256": "4d312d0da7ce0332888ccc0284f66f3d4bdf9a564af244a1bb83ab40c9cc09e3",
-      "updatedAt": "2026-11-05T20:52:00Z"
+      "commit": "d6cb18b20230b9a2e37cafe21e5b721bf83603bd",
+      "path": "public/five-source-v16.js",
+      "sha256": "58fd208e6f8df9dd40c571b2d33e926b74bee88328f6abe1e0e9d5a864ca1fd1",
+      "updatedAt": "2026-11-05T20:04:36Z"
     },
     {
       "repository": "moxi5445/lx-music-cloud",
-      "commit": "2f6600ccd2ab433a11027d305913162123bb351d",
+      "commit": "1655ad78da7a50482b405dad25c3f12673bc5294",
       "path": "members/fish-music.js",
       "sha256": "a711e152c4f28c32fd46b38839a70f476e0b669905773a90e2ce63246136af47",
       "updatedAt": "2026-12-02T11:22:55Z"
