@@ -1,12 +1,12 @@
 {
   "schemaVersion": 1,
-  "version": "20261205T234842038Z-5c4a404ad104",
-  "generatedAt": "2026-12-05T23:48:42.038Z",
+  "version": "20261206T235522462Z-f439104a4c51",
+  "generatedAt": "2026-12-06T23:55:22.462Z",
   "source": {
-    "path": "sources/5c4a404ad104f5ce239d58e2f8ae98814e15370372fea87c2f196aa22f64d066.js",
-    "sha256": "5c4a404ad104f5ce239d58e2f8ae98814e15370372fea87c2f196aa22f64d066",
-    "sha1": "7ce7249c794fb453345353b879283b8e10fa9734",
-    "bytes": 3065639
+    "path": "sources/f439104a4c51560f6d99704eb71e9db841a7202c3c8ed1a4e6d596f7114f554f.js",
+    "sha256": "f439104a4c51560f6d99704eb71e9db841a7202c3c8ed1a4e6d596f7114f554f",
+    "sha1": "49a695138bc850a984fe20c6dc74c64b4950312b",
+    "bytes": 3114830
   },
   "capabilities": {
     "kg": [
@@ -38,11 +38,11 @@
       {
         "platform": "kg",
         "quality": "128k",
-        "name": "知我",
-        "singer": "国风堂、哦漏",
-        "songId": 60542009,
-        "index": 0,
-        "requested": true
+        "name": "不死鸟",
+        "singer": "霍尊",
+        "songId": 84695837,
+        "index": 1,
+        "requested": false
       },
       {
         "platform": "kw",
@@ -63,12 +63,12 @@
         "requested": true
       },
       {
-        "platform": "kg",
+        "platform": "mg",
         "quality": "128k",
-        "name": "不死鸟",
-        "singer": "霍尊",
-        "songId": 84695837,
-        "index": 1,
+        "name": "稻香",
+        "singer": "周杰伦",
+        "songId": "697066",
+        "index": 0,
         "requested": false
       },
       {
@@ -79,28 +79,19 @@
         "songId": "002Il7Ya1tZ6UZ",
         "index": 0,
         "requested": false
-      },
-      {
-        "platform": "mg",
-        "quality": "128k",
-        "name": "稻香",
-        "singer": "周杰伦",
-        "songId": "697066",
-        "index": 0,
-        "requested": false
       }
     ],
     "check": "musicUrl + HTTP GET audio magic",
-    "testedAt": "2026-12-05T23:48:42.038Z",
+    "testedAt": "2026-12-06T23:55:22.462Z",
     "aggregateSamples": [
       {
         "platform": "kg",
         "quality": "128k",
-        "name": "知我",
-        "singer": "国风堂、哦漏",
-        "songId": 60542009,
-        "index": 0,
-        "requested": true
+        "name": "不死鸟",
+        "singer": "霍尊",
+        "songId": 84695837,
+        "index": 1,
+        "requested": false
       },
       {
         "platform": "tx",
@@ -142,13 +133,6 @@
   },
   "upstreams": [
     {
-      "repository": "pdone/lx-music-source",
-      "commit": "93180606305fb2577edb24c8de091dbbb03c0247",
-      "path": "hyw/latest.js",
-      "sha256": "0f48bdab4205e4423397f970b926565085a5af4f3b8a8a19f4cdc0e755647cd5",
-      "updatedAt": "2026-10-29T04:57:19Z"
-    },
-    {
       "repository": "cdyUuu/lx-music-xinghai-source",
       "commit": "6bcf8fee517c5d57d011baa392763d5274e70ef9",
       "path": "xinghai-music-sourcev2.3.12.js",
@@ -185,7 +169,7 @@
     },
     {
       "repository": "moxi5445/lx-music-cloud",
-      "commit": "dd4f82f2156396f88db5bc1d08eb13611d2c1906",
+      "commit": "ff952a28e24004fa4000c02218ab6bc4c93fcc3b",
       "path": "members/lxmusic-source-all-helloworldsource-e093f5.js",
       "sha256": "32ff5f7b44c1d7d038cb548cb6fac0349befb538bdae26fb658684115e823427",
       "updatedAt": "2026-12-05T11:26:12Z"
@@ -212,13 +196,6 @@
       "updatedAt": "2026-11-30T08:07:12Z"
     },
     {
-      "repository": "pdone/lx-music-source",
-      "commit": "042a1c4e3a3cb51faa545dd496c5a050b7950b00",
-      "path": "qingliang/latest.js",
-      "sha256": "f5d589c4ebe583800b25fe12e35dfd4f807f1758bfbea83054df4b9a4f95aa29",
-      "updatedAt": "2026-11-08T06:47:37Z"
-    },
-    {
       "repository": "guoyue2010/lxmusic-",
       "commit": "4b6ddafad26fed0b6cbe029a3cc8dcd7fd7e8cd7",
       "path": "V260907/全豆要-聚合音源-V4.1（酷狗挂了）.js",
@@ -227,7 +204,7 @@
     },
     {
       "repository": "max5h/lx-music-source",
-      "commit": "194e76b9bcf058ad0112a2142994e90f7515a351",
+      "commit": "2c09d0b9ec02ae839e34eb724729cafcaefeafb5",
       "path": "xinghai/latest.js",
       "sha256": "807d6157e4fd7cdd05b8727efd73778b54a3b05a0b5e4c6bb28dedc0668e94e9",
       "updatedAt": "2026-10-19T13:57:54Z"
@@ -247,11 +224,18 @@
       "updatedAt": "2026-05-02T07:51:47Z"
     },
     {
-      "repository": "tfappstore/lx-music-source",
-      "commit": "b241e2afba08eb8c761922e7bd372c220aed81c2",
-      "path": "jiexiang/latest.js",
-      "sha256": "46a151119f72e2b04e7fa1a42baf2208f82be5d94c0c1b580eab5b23e754149d",
-      "updatedAt": "2026-12-01T06:08:36Z"
+      "repository": "pdone/lx-music-source",
+      "commit": "042a1c4e3a3cb51faa545dd496c5a050b7950b00",
+      "path": "xinglan/latest.js",
+      "sha256": "d186346cec8f813dc447bebcc4d5a29a5ad41f62c90102edb196d67cc870eaf2",
+      "updatedAt": "2026-11-08T06:47:38Z"
+    },
+    {
+      "repository": "moxi5445/lx-music-cloud",
+      "commit": "ff952a28e24004fa4000c02218ab6bc4c93fcc3b",
+      "path": "members/juhe-huibi-aggregate.js",
+      "sha256": "9c35f66bf39c6b66e6dc64d3df27535f329a5e146fe80921406f5db910f63e33",
+      "updatedAt": "2026-12-06T23:09:35Z"
     },
     {
       "repository": "ShaneLee-9/lx-music-source-merge",
