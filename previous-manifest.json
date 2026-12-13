@@ -1,12 +1,12 @@
 {
   "schemaVersion": 1,
-  "version": "20261211T085310499Z-5800ccdd99ee",
-  "generatedAt": "2026-12-11T08:53:10.499Z",
+  "version": "20261212T091104351Z-3fe7707118c2",
+  "generatedAt": "2026-12-12T09:11:04.351Z",
   "source": {
-    "path": "sources/5800ccdd99ee7745d02ebed9a236a5440403779632d2c95eacefd20e5144fe7d.js",
-    "sha256": "5800ccdd99ee7745d02ebed9a236a5440403779632d2c95eacefd20e5144fe7d",
-    "sha1": "33e6e08748773b7c1b750824be1b7181b4e429d1",
-    "bytes": 1699414
+    "path": "sources/3fe7707118c29d85a16234e29b6ea0276413166e1d8c4cd646bcc7cd3a391e93.js",
+    "sha256": "3fe7707118c29d85a16234e29b6ea0276413166e1d8c4cd646bcc7cd3a391e93",
+    "sha1": "d3afee1fd687dafd41a9c4cbecff6dd393f10108",
+    "bytes": 1531206
   },
   "capabilities": {
     "kg": [
@@ -36,12 +36,12 @@
     "quality": "128k",
     "samples": [
       {
-        "platform": "kg",
+        "platform": "tx",
         "quality": "128k",
-        "name": "不死鸟",
-        "singer": "霍尊",
-        "songId": 84695837,
-        "index": 1,
+        "name": "Hello",
+        "singer": "Adele",
+        "songId": "002Il7Ya1tZ6UZ",
+        "index": 0,
         "requested": false
       },
       {
@@ -72,17 +72,17 @@
         "requested": false
       },
       {
-        "platform": "tx",
+        "platform": "kg",
         "quality": "128k",
-        "name": "Hello",
-        "singer": "Adele",
-        "songId": "002Il7Ya1tZ6UZ",
-        "index": 0,
+        "name": "不死鸟",
+        "singer": "霍尊",
+        "songId": 84695837,
+        "index": 1,
         "requested": false
       }
     ],
     "check": "musicUrl + HTTP GET audio magic",
-    "testedAt": "2026-12-11T08:53:10.499Z",
+    "testedAt": "2026-12-12T09:11:04.351Z",
     "aggregateSamples": [
       {
         "platform": "kg",
@@ -133,6 +133,13 @@
   },
   "upstreams": [
     {
+      "repository": "ShaneLee-9/lx-music-source-merge",
+      "commit": "9189a39f922f79125a91a4a7a5787f35ecac432b",
+      "path": "checked/星尘音源 V1.1.0.js",
+      "sha256": "ec53e8e43c8a1c0161b10cfe56746b344559c795c709c58f9a986e4d9c772113",
+      "updatedAt": "2026-12-09T02:27:51Z"
+    },
+    {
       "repository": "moxi5445/lx-music-cloud",
       "commit": "0d15fd2b3e430c7bf6b367a4083fc991f02f6751",
       "path": "members/xinghai.js",
@@ -154,11 +161,11 @@
       "updatedAt": "2026-10-26T14:16:41Z"
     },
     {
-      "repository": "cdyUuu/lx-music-xinghai-source",
-      "commit": "6bcf8fee517c5d57d011baa392763d5274e70ef9",
-      "path": "xinghai-music-sourcev2.3.12.js",
-      "sha256": "79beb3d75be7d7a6bcf72dd903a58524c9547c5c859648f3cca0c1d8e1fd2c97",
-      "updatedAt": "2026-08-24T09:50:23Z"
+      "repository": "mhmdxahmd/mafly",
+      "commit": "ba8abd5bb71a3d20651a369427209e90cbe41d30",
+      "path": "MAfly1/maflya-svip-music-source-addqs.js",
+      "sha256": "38928ca55eeffa73c0d62c0af82856e7b7ef9497d7299004e5dfd079277aeb1e",
+      "updatedAt": "2026-11-26T13:40:18Z"
     },
     {
       "repository": "moxi5445/lx-music-cloud",
@@ -166,6 +173,13 @@
       "path": "members/lx-music-source-260925-43bec2.js",
       "sha256": "12d7a289647b4f4ff8b94d4b27d06a55b7ca9b9be6ac89c602cac2052eced723",
       "updatedAt": "2026-12-08T23:08:53Z"
+    },
+    {
+      "repository": "moxi5445/lx-music-cloud",
+      "commit": "316266fc765a0dd9baf9b99ce289233c67be8fe8",
+      "path": "members/lxmusic-source-all-helloworldsource-e093f5.js",
+      "sha256": "32ff5f7b44c1d7d038cb548cb6fac0349befb538bdae26fb658684115e823427",
+      "updatedAt": "2026-12-11T11:25:12Z"
     },
     {
       "repository": "moophy/lx-music-source",
@@ -176,38 +190,10 @@
     },
     {
       "repository": "pdone/lx-music-source",
-      "commit": "042a1c4e3a3cb51faa545dd496c5a050b7950b00",
-      "path": "xinghai/latest.js",
-      "sha256": "314252c78e7dbc5c7a620369c27db824d61c0145a3bac741f51bf259901041d2",
-      "updatedAt": "2026-11-30T08:07:12Z"
-    },
-    {
-      "repository": "pdone/lx-music-source",
       "commit": "2792bff97ef92fbc8239e1a46d782f71a646ed2e",
       "path": "qingliang/latest.js",
       "sha256": "f5d589c4ebe583800b25fe12e35dfd4f807f1758bfbea83054df4b9a4f95aa29",
       "updatedAt": "2026-11-08T06:47:37Z"
-    },
-    {
-      "repository": "max5h/lx-music-source",
-      "commit": "40104e3d4e35d348cfcb0a77c9de9db99b319ffa",
-      "path": "qdy/latest.js",
-      "sha256": "213f73232562b528826dd97601e74212b517014e06fd614b28d8d8aa0dda400c",
-      "updatedAt": "2026-09-14T02:45:34Z"
-    },
-    {
-      "repository": "guoyue2010/lxmusic-",
-      "commit": "4b6ddafad26fed0b6cbe029a3cc8dcd7fd7e8cd7",
-      "path": "V260907/全豆要-聚合音源-V4.1（酷狗挂了）.js",
-      "sha256": "e501fa90f8136a714e0b8e7b44a50d9ee344083a9a5164da7f87a07b6f763650",
-      "updatedAt": "2026-09-07T06:57:38Z"
-    },
-    {
-      "repository": "max5h/lx-music-source",
-      "commit": "40104e3d4e35d348cfcb0a77c9de9db99b319ffa",
-      "path": "xinghai/latest.js",
-      "sha256": "807d6157e4fd7cdd05b8727efd73778b54a3b05a0b5e4c6bb28dedc0668e94e9",
-      "updatedAt": "2026-10-19T13:57:54Z"
     },
     {
       "repository": "hwxlikemi/lxs",
@@ -217,22 +203,15 @@
       "updatedAt": "2026-05-02T07:51:47Z"
     },
     {
-      "repository": "moxi5445/lx-music-cloud",
-      "commit": "9c0c0777ecfda81a4936a896018765eeb9f36836",
-      "path": "lx-cloud.js",
-      "sha256": "590d2d3e0c39ea19ac68261b0192a3962c4b63bb7bd290f32e612ba08eb8e9dc",
-      "updatedAt": "2026-12-08T23:08:53Z"
-    },
-    {
-      "repository": "ShaneLee-9/lx-music-source-merge",
-      "commit": "9189a39f922f79125a91a4a7a5787f35ecac432b",
-      "path": "checked/星尘音源 V1.1.0.js",
-      "sha256": "ec53e8e43c8a1c0161b10cfe56746b344559c795c709c58f9a986e4d9c772113",
-      "updatedAt": "2026-12-09T02:27:51Z"
+      "repository": "guoyue2010/lxmusic-",
+      "commit": "ca867d37bb1e0da13e893bde35567c2c895f2381",
+      "path": "V260907/(推荐)裤佬SVIP音源（酷狗挂了）.js",
+      "sha256": "7ba2ca2c4b5ec2b0931f1a4f7f542a19e844f40f2765b661d0aee3b38e63ad4a",
+      "updatedAt": "2026-09-07T06:57:38Z"
     },
     {
       "repository": "guoyue2010/lxmusic-",
-      "commit": "4b6ddafad26fed0b6cbe029a3cc8dcd7fd7e8cd7",
+      "commit": "ca867d37bb1e0da13e893bde35567c2c895f2381",
       "path": "V260907/lx-玉宁熙V1.2.2.js",
       "sha256": "9ddcc32f55ba1981166f16bf55c03c43165b098932208a5fb4c9c64192650f0c",
       "updatedAt": "2026-09-07T06:57:38Z"
