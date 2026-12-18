@@ -1,6 +1,25 @@
 const { test } = require('node:test')
 const assert = require('node:assert/strict')
-const { wyFixture, mgFixture } = require('../scripts/refresh-fixtures.cjs')
+const { wyFixture, mgFixture, retryMetadata } = require('../scripts/refresh-fixtures.cjs')
+test('a metadata timeout retries the complete request and preserves a verified result', async () => {
+  const waits = []
+  let calls = 0
+  const value = await retryMetadata(async () => {
+    if (++calls === 1) throw Error('request aborted')
+    return 'verified'
+  }, async ms => waits.push(ms))
+  assert.equal(value, 'verified')
+  assert.equal(calls, 2)
+  assert.deepEqual(waits, [1000])
+})
+test('metadata retry is bounded and does not retry mismatched songs, rate limits or blocked DNS', async () => {
+  for (const [message, attempts] of [['request aborted', 3], ['Public metadata HTTP 503', 3],
+    ['Public metadata HTTP 429', 1], ['non-public DNS address blocked', 1], ['Requested track title/artist mismatch', 1]]) {
+    let calls = 0
+    await assert.rejects(retryMetadata(async () => { calls++; throw Error(message) }, async () => {}), { message })
+    assert.equal(calls, attempts)
+  }
+})
 test('WY verifies the returned ID before using first-party metadata', () => {
   assert.throws(() => wyFixture({ code: 200, songs: [{ id: 123, name: 'wrong', artists: [{ name: 'artist' }] }] }))
   const result = wyFixture({ code: 200, songs: [{ id: 186016, name: 'Reference song', artists: [{ name: 'Artist' }], album: { id: 1, name: 'Album' }, duration: 269000 }] })

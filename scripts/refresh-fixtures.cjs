@@ -3,6 +3,7 @@
 const fs = require('node:fs')
 const path = require('node:path')
 const crypto = require('node:crypto')
+const { setTimeout: sleep } = require('node:timers/promises')
 const { requestPrefix } = require('../lib/network.cjs')
 const formatTime = seconds => `${String(Math.floor(seconds / 60)).padStart(2, '0')}:${String(Math.floor(seconds % 60)).padStart(2, '0')}`
 const quality = [{ type: '128k', size: null }]
@@ -33,6 +34,16 @@ async function get(url, headers = {}) {
   if (!response.ok) throw Error(`Public metadata HTTP ${response.statusCode}`)
   return JSON.parse(response.bytes.toString('utf8'))
 }
+async function retryMetadata(request, wait = sleep) {
+  for (let attempt = 0; ; attempt++) {
+    try { return await request() } catch (error) {
+      const transient = ['ETIMEDOUT', 'ECONNRESET', 'EAI_AGAIN'].includes(error.code) ||
+        /^(?:request aborted|response aborted|Public metadata HTTP (?:500|502|503|504))$/.test(error.message)
+      if (!transient || attempt >= 2) throw error
+      await wait(1000 * (attempt + 1))
+    }
+  }
+}
 async function refresh() {
   const root = path.resolve(__dirname, '..')
   const output = path.resolve(process.env.TINGJI_FIXTURE_PATH || path.join(root, 'output/fixtures/platforms.json'))
@@ -41,12 +52,13 @@ async function refresh() {
   const tasks = {
     wy: async() => {
       const ids = ['1394167216', '186016']
-      const results = await Promise.allSettled(ids.map(async(id, index) => wyFixture(await get(`https://music.163.com/api/song/detail/?id=${id}&ids=%5B${id}%5D`), id, index === 0)))
+      const results = await Promise.allSettled(ids.map((id, index) => retryMetadata(async () =>
+        wyFixture(await get(`https://music.163.com/api/song/detail/?id=${id}&ids=%5B${id}%5D`), id, index === 0))))
       const rows = results.filter(item => item.status === 'fulfilled').map(item => item.value)
       if (!rows.length) throw Error('No first-party WY song metadata available')
       return rows
     },
-    mg: async() => {
+    mg: () => retryMetadata(async () => {
       // Signature and public client parameters match the application's existing
       // src/utils/musicSdk/mg/musicSearch.js; this is not a user credential.
       const time = String(Date.now()), query = '稻香 周杰伦', deviceId = '963B7AA0D21511ED807EE5846EC87D20'
@@ -55,7 +67,7 @@ async function refresh() {
       const searchSwitch = JSON.stringify({ song: 1, album: 0, singer: 0, tagSong: 1, mvSong: 0, bestShow: 1, songlist: 0, lyricSong: 0 })
       url.search = new URLSearchParams({ isCorrect: '0', isCopyright: '1', searchSwitch, pageSize: '3', text: query, pageNo: '1', sort: '0', sid: 'USS' })
       return mgFixture(await get(url, { uiVersion: 'A_music_3.6.1', deviceId, timestamp: time, sign, channel: '0146921' }))
-    },
+    }),
   }
   await Promise.all(Object.entries(tasks).map(async([platform, task]) => {
     try { fixtures[platform] = await task(); status[platform] = 'metadata-verified' }
@@ -67,4 +79,4 @@ async function refresh() {
   console.log(`Public fixtures: ${Object.keys(fixtures).join(', ')}; unavailable metadata is never invented.`)
 }
 if (require.main === module) refresh().catch(error => { console.error(error.message); process.exitCode = 1 })
-module.exports = { modern, wyFixture, mgFixture, refresh }
+module.exports = { modern, wyFixture, mgFixture, refresh, retryMetadata }
