@@ -12,6 +12,34 @@ const success = platform => ({ platform, init: { status: true }, quality: '128k'
 const candidate = (index, changes = {}) => ({ repository: 'owner/music', commit: 'a'.repeat(40), path: `source-${index}.js`, rawCode: source + `\n// ${index}`, updatedAt: '2026-10-31T00:00:00Z', verification: success('kg'), ...changes });
 const temporary = () => fs.mkdtempSync(path.join(os.tmpdir(), 'tingji-platforms-test-'));
 
+test('only a verified media hostname is used as a per-platform retry hint', () => {
+  const kg = success('kg'), tx = success('tx');
+  kg.media.host = 'CDN.Example.org';
+  tx.media.host = 'example.org/track?secret=abc';
+  const result = compileVerified([candidate(0, { verification: [tx, kg] })]);
+  assert.ok(result.script.includes('"platformHosts":{"kg":"cdn.example.org"}'));
+  assert.ok(!result.script.includes('secret=abc'));
+});
+
+test('aggregate checks the other song as well and advertises only confirmed audio', async t => {
+  const directory = temporary();
+  t.after(() => fs.rmSync(directory, { recursive: true, force: true }));
+  const fixtures = { kg: [0, 1].map(songId => ({ modern: { source: 'kg', meta: { songId } } })) };
+  const fallback = { ...success('kg'), sample: { name: 'Passing fallback', songId: 1, index: 1 } };
+  for (const passes of [false, true]) {
+    const calls = [], diagnostics = {};
+    const result = await validateAggregate([candidate(0, { verification: fallback })], directory, 'unused', diagnostics,
+      async (_file, platform, _fixtures, index) => {
+        calls.push(index);
+        if (index === 1) return fallback;
+        return passes ? { ...success(platform), sample: { name: 'First', songId: 0, index } } : { platform, runtimeError: 'missing' };
+      }, fixtures);
+    assert.deepEqual(calls, [1, 0]);
+    assert.deepEqual(result.manifest.verification.aggregateSamples.map(s => s.index), passes ? [1, 0] : [1]);
+    assert.equal(diagnostics.additionalSamples.length, 1);
+  }
+});
+
 test('a source with failed KG and verified TX publishes TX only', () => {
   const tx = success('tx'), kg = { ...success('kg'), media: { status: 403 } };
   const item = candidate(0, { verification: [kg, tx] });

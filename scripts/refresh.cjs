@@ -109,7 +109,7 @@ async function validateCandidates(candidates, platforms, temp, fixtureFile, prob
   return candidates;
 }
 
-async function validateAggregate(candidates, temp, fixtureFile, diagnostics, probe = runProbe) {
+async function validateAggregate(candidates, temp, fixtureFile, diagnostics, probe = runProbe, fixtures = {}) {
   const date = new Date();
   let result = compileVerified(candidates, date);
   diagnostics.aggregate = [];
@@ -128,7 +128,20 @@ async function validateAggregate(candidates, temp, fixtureFile, diagnostics, pro
     diagnostics.aggregate.push({ round, reports });
     const allowedCapabilities = capabilitiesFor(reports);
     if (Object.keys(allowedCapabilities).length === Object.keys(result.manifest.capabilities).length) {
-      result.manifest.verification.aggregateSamples = reports.map(({ platform, quality, sample }) => ({ platform, quality, ...sample }));
+      // Only probe the second song on the final bundle. Keep the same two-song
+      // limit and never replace a successful platform proof with a failed one.
+      const additional = reports.flatMap(({ platform, sample }) => {
+        const rows = fixtures[platform];
+        if (!Array.isArray(rows) || ![0, 1].includes(sample?.index)) return [];
+        const index = 1 - sample.index;
+        const other = rows[index]?.modern;
+        if (other?.source !== platform || other.meta?.songId == null || other.meta.songId === sample.songId) return [];
+        return [{ platform, index }];
+      });
+      diagnostics.additionalSamples = await mapLimit(additional, PROBE_CONCURRENCY,
+        ({ platform, index }) => probe(file, platform, fixtureFile, index));
+      result.manifest.verification.aggregateSamples = [...reports, ...diagnostics.additionalSamples.filter(audioVerified)]
+        .map(({ platform, quality, sample }) => ({ platform, quality, ...sample }));
       return result;
     }
     if (!Object.keys(allowedCapabilities).length) return null;
@@ -156,7 +169,7 @@ async function main() {
   try {
     await validateCandidates(candidates, platforms, temp, fixtureFile);
     diagnostics.candidates = candidates.map(({ rawCode, ...item }) => item);
-    const result = await validateAggregate(candidates, temp, fixtureFile, diagnostics);
+    const result = await validateAggregate(candidates, temp, fixtureFile, diagnostics, runProbe, fixtures);
     const published = writeOutput(output, result);
     diagnostics.readyToPublish = published;
     if (result) diagnostics.selection = result.report;

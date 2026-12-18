@@ -7,7 +7,7 @@ const { generateSourceBundle } = require('../lib/generator.cjs');
 const flush = () => new Promise(resolve => setImmediate(resolve));
 const media = 'https://audio.invalid/track.mp3';
 
-function harness(rows, { timeoutMs = 8000, headStatus = 200 } = {}) {
+function harness(rows, { timeoutMs = 8000, headStatus = 200, headers, interval = '04:00' } = {}) {
   const timers = new Map(), hits = [];
   let time = 0, nextId = 0, handler;
   function later(callback, delay) {
@@ -29,7 +29,8 @@ function harness(rows, { timeoutMs = 8000, headStatus = 200 } = {}) {
   }
   const entry = { type: 'music', actions: ['musicUrl'], qualitys: ['128k', '320k'] };
   const sources = { kg: entry, kw: entry };
-  const inputs = rows.map(({ name, body, group }) => ({
+  const inputs = rows.map(({ name, body, group, platformHosts }) => ({
+    platformHosts,
     id: name, endpointGroup: group, verifiedCapabilities: { kg: entry.qualitys, kw: entry.qualitys },
     rawCode: '/*!\n * @name ' + name + '\n */\n' +
       'lx.on("request", async input => { const song = input.info.musicInfo.id;' +
@@ -43,13 +44,13 @@ function harness(rows, { timeoutMs = 8000, headStatus = 200 } = {}) {
       on(_event, fn) { handler = fn; }, send() {},
       request(url, _options, reply) {
         const status = typeof headStatus === 'function' ? headStatus(url) : headStatus;
-        reply(null, { statusCode: status, headers: { 'content-type': 'audio/mpeg' } });
+        reply(null, { statusCode: status, headers: headers ? headers(url) : { 'content-type': 'audio/mpeg' } });
         return () => {};
       },
     },
   });
   const play = (song, platform = 'kg', quality = '128k') => handler({
-    action: 'musicUrl', source: platform, info: { type: quality, musicInfo: { id: song } },
+    action: 'musicUrl', source: platform, info: { type: quality, musicInfo: { id: song, interval } },
   });
   return { advance, hits, play };
 }
@@ -107,6 +108,63 @@ const providerUrl = (name, url) => ({ name, body: 'return ' + JSON.stringify(url
 const primaryUrl = 'https://cdn.invalid/music/one?sig=a';
 const duplicateUrl = 'https://CDN.invalid:443/music/two?sig=b';
 const otherUrl = 'https://other-cdn.invalid/music/one?sig=c';
+
+test('rejects short clips and error content inside the aggregate before handing a link to the app', async () => {
+  for (const [status, headers] of [
+    [200, { 'Content-Type': 'audio/mpeg', 'Content-Length': '250000' }],
+    [206, { 'content-range': 'bytes 0-8191/260000', 'content-length': '8192', 'content-type': 'audio/mp4' }],
+    [200, { 'content-type': 'image/jpeg' }],
+  ]) {
+    const runner = harness([providerUrl('clip', primaryUrl), providerUrl('full', otherUrl)], {
+      headStatus: url => url === primaryUrl ? status : 200,
+      headers: url => url === primaryUrl ? headers : { 'content-type': 'audio/mpeg' },
+    });
+    assert.equal(await runner.play('track'), otherUrl);
+  }
+});
+
+test('does not mistake a range, compressed response, short track or streaming manifest for a clip', async () => {
+  for (const [status, interval, extra] of [
+    [206, '04:00', { 'content-range': 'bytes 0-0/4200000' }],
+    [206, '04:00', {}], [206, '04:00', { 'content-range': 'bytes 0-7/32' }],
+    [200, '04:00', { 'content-encoding': 'gzip' }], [200, '04:00', { 'transfer-encoding': 'chunked' }],
+    [200, '01:29', {}], [200, '', {}], [200, '04:00', { 'content-type': 'application/vnd.apple.mpegurl' }],
+  ]) {
+    const runner = harness([providerUrl('only', primaryUrl)], {
+      interval, headStatus: status, headers: () => ({ 'content-length': '1', 'content-type': 'audio/mpeg', ...extra }),
+    });
+    assert.equal(await runner.play('test'), primaryUrl);
+  }
+});
+
+test('a host refusing HEAD remains a last resort, never ahead of verified audio', async () => {
+  const first = providerUrl('first', primaryUrl), other = providerUrl('other', otherUrl);
+  const options = { headStatus: url => url === primaryUrl ? 403 : 200 };
+  assert.equal(await harness([first, other], options).play('song'), otherUrl);
+  assert.equal(await harness([first], options).play('song'), primaryUrl);
+  await assert.rejects(harness([first], { headStatus: 404 }).play('song'), /404/);
+});
+
+test('a permanently hung handler is isolated and can recover after a cooldown', async () => {
+  const runner = harness([{ name: 'only', body: 'if (song === "stuck") { ' + stalled + ' } ' + valid }]);
+  const first = assert.rejects(runner.play('stuck'), /timeout/);
+  await runner.advance(8001);
+  await first;
+  await runner.advance(69000);
+  assert.equal(await runner.play('fresh'), media);
+  assert.deepEqual(runner.hits.map(([, song]) => song), ['stuck', 'fresh']);
+});
+
+test('on a retry, skip ahead of aliases predicted to return the same CDN without removing fallback providers', async () => {
+  const alias = { ...providerUrl('alias', duplicateUrl), platformHosts: { kg: 'cdn.invalid' } };
+  const runner = harness([providerUrl('primary', primaryUrl), alias, providerUrl('alternate', otherUrl)]);
+  assert.equal(await runner.play('one'), primaryUrl);
+  assert.equal(await runner.play('one'), otherUrl);
+  assert.deepEqual(runner.hits.map(([name]) => name), ['primary', 'alternate']);
+  const only = harness([providerUrl('primary', primaryUrl), alias]);
+  await only.play('one');
+  assert.equal(await only.play('one'), duplicateUrl);
+});
 
 test('a quick re-resolution tries another group, skips its duplicate media hostname and delivers a distinct hostname', async () => {
   const runner = harness([
