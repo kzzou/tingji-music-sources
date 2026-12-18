@@ -1,12 +1,12 @@
 {
   "schemaVersion": 1,
-  "version": "20261218T084229144Z-1ddf995d2003",
-  "generatedAt": "2026-12-18T08:42:29.144Z",
+  "version": "20261218T084956720Z-2553d80a5455",
+  "generatedAt": "2026-12-18T08:49:56.720Z",
   "source": {
-    "path": "sources/1ddf995d20035ab43b901311790cf2f91ee4e58cb0f630061d1b9eb8532c318a.js",
-    "sha256": "1ddf995d20035ab43b901311790cf2f91ee4e58cb0f630061d1b9eb8532c318a",
-    "sha1": "219bb47ac3904f71fdd6a6ce2c604053897134c5",
-    "bytes": 2096917
+    "path": "sources/2553d80a54557efd116b91e5be346aa532254ba854a5159a19cb43f455330c1a.js",
+    "sha256": "2553d80a54557efd116b91e5be346aa532254ba854a5159a19cb43f455330c1a",
+    "sha1": "95ac7210d7a7c78f9f9f4968f06b39c1473820bd",
+    "bytes": 2151068
   },
   "capabilities": {
     "kg": [
@@ -20,6 +20,9 @@
     ],
     "wy": [
       "128k"
+    ],
+    "mg": [
+      "128k"
     ]
   },
   "verification": {
@@ -27,7 +30,8 @@
       "kg",
       "tx",
       "kw",
-      "wy"
+      "wy",
+      "mg"
     ],
     "quality": "128k",
     "samples": [
@@ -68,15 +72,6 @@
         "requested": false
       },
       {
-        "platform": "kg",
-        "quality": "128k",
-        "name": "不死鸟",
-        "singer": "霍尊",
-        "songId": 84695837,
-        "index": 1,
-        "requested": false
-      },
-      {
         "platform": "wy",
         "quality": "128k",
         "name": "晴天",
@@ -84,10 +79,28 @@
         "songId": 186016,
         "index": 1,
         "requested": false
+      },
+      {
+        "platform": "mg",
+        "quality": "128k",
+        "name": "稻香",
+        "singer": "周杰伦",
+        "songId": "697066",
+        "index": 0,
+        "requested": false
+      },
+      {
+        "platform": "kg",
+        "quality": "128k",
+        "name": "不死鸟",
+        "singer": "霍尊",
+        "songId": 84695837,
+        "index": 1,
+        "requested": false
       }
     ],
     "check": "musicUrl + HTTP GET audio magic",
-    "testedAt": "2026-12-18T08:42:29.144Z",
+    "testedAt": "2026-12-18T08:49:56.720Z",
     "aggregateSamples": [
       {
         "platform": "kg",
@@ -126,6 +139,15 @@
         "requested": true
       },
       {
+        "platform": "mg",
+        "quality": "128k",
+        "name": "稻香",
+        "singer": "周杰伦",
+        "songId": "697066",
+        "index": 0,
+        "requested": false
+      },
+      {
         "platform": "kg",
         "quality": "128k",
         "name": "不死鸟",
@@ -147,11 +169,18 @@
   },
   "upstreams": [
     {
-      "repository": "moxi5445/lx-music-cloud",
-      "commit": "447ffa0b01110a6d35aadffc106114dc69d0d2ab",
-      "path": "members/hywmusic-gongyi.js",
-      "sha256": "aed5c0cf66239f76781a68c03958bb940ba0c73b896f52c1a1b80b5c27b3a8ba",
-      "updatedAt": "2026-12-16T23:10:06Z"
+      "repository": "ShaneLee-9/lx-music-source-merge",
+      "commit": "6cce2ea5c3a695713f4672ad8fb3e3e6c5b210f8",
+      "path": "checked/HYWmusic_公益版-lx_v1.3.0（QQ音乐修复中）.js",
+      "sha256": "ddff15ce12d98f593cb3681e234fff486a3046738f2f2b405aec467337f47cfb",
+      "updatedAt": "2026-12-09T02:27:51Z"
+    },
+    {
+      "repository": "ShaneLee-9/lx-music-source-merge",
+      "commit": "6cce2ea5c3a695713f4672ad8fb3e3e6c5b210f8",
+      "path": "checked/星尘音源 V1.1.0.js",
+      "sha256": "ec53e8e43c8a1c0161b10cfe56746b344559c795c709c58f9a986e4d9c772113",
+      "updatedAt": "2026-12-09T02:27:51Z"
     },
     {
       "repository": "moxi5445/lx-music-cloud",
@@ -175,11 +204,11 @@
       "updatedAt": "2026-12-18T08:34:50Z"
     },
     {
-      "repository": "ShaneLee-9/lx-music-source-merge",
-      "commit": "6cce2ea5c3a695713f4672ad8fb3e3e6c5b210f8",
-      "path": "checked/HYWmusic_公益版-lx_v1.3.0（QQ音乐修复中）.js",
-      "sha256": "ddff15ce12d98f593cb3681e234fff486a3046738f2f2b405aec467337f47cfb",
-      "updatedAt": "2026-12-09T02:27:51Z"
+      "repository": "moxi5445/lx-music-cloud",
+      "commit": "447ffa0b01110a6d35aadffc106114dc69d0d2ab",
+      "path": "members/hywmusic-gongyi.js",
+      "sha256": "aed5c0cf66239f76781a68c03958bb940ba0c73b896f52c1a1b80b5c27b3a8ba",
+      "updatedAt": "2026-12-16T23:10:06Z"
     },
     {
       "repository": "pdone/lx-music-source",
@@ -189,11 +218,11 @@
       "updatedAt": "2026-12-10T05:36:54Z"
     },
     {
-      "repository": "ShaneLee-9/lx-music-source-merge",
-      "commit": "6cce2ea5c3a695713f4672ad8fb3e3e6c5b210f8",
-      "path": "checked/星尘音源 V1.1.0.js",
-      "sha256": "ec53e8e43c8a1c0161b10cfe56746b344559c795c709c58f9a986e4d9c772113",
-      "updatedAt": "2026-12-09T02:27:51Z"
+      "repository": "pdone/lx-music-source",
+      "commit": "2792bff97ef92fbc8239e1a46d782f71a646ed2e",
+      "path": "qingliang/latest.js",
+      "sha256": "f5d589c4ebe583800b25fe12e35dfd4f807f1758bfbea83054df4b9a4f95aa29",
+      "updatedAt": "2026-11-08T06:47:37Z"
     },
     {
       "repository": "6m7924wnwt-oss/wow-origin",
