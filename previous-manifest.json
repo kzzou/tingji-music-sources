@@ -1,12 +1,12 @@
 {
   "schemaVersion": 1,
-  "version": "20261225T222920919Z-fcb502839300",
-  "generatedAt": "2026-12-25T22:29:20.919Z",
+  "version": "20261226T212423812Z-91990d8633b2",
+  "generatedAt": "2026-12-26T21:24:23.812Z",
   "source": {
-    "path": "sources/fcb5028393004a95bb9fb9fce1c4996ac105496423d72a825ee777b748c248a8.js",
-    "sha256": "fcb5028393004a95bb9fb9fce1c4996ac105496423d72a825ee777b748c248a8",
-    "sha1": "8dd78d5e2f1b9ab88387f76e38a96391ed50b391",
-    "bytes": 5619362
+    "path": "sources/91990d8633b2ed70e03340bcfe7aa6084b070fd4670fe8b5165f24fd207ee035.js",
+    "sha256": "91990d8633b2ed70e03340bcfe7aa6084b070fd4670fe8b5165f24fd207ee035",
+    "sha1": "380df3c19a895a776528e284ff83a451bfdb333b",
+    "bytes": 4411255
   },
   "capabilities": {
     "kg": [
@@ -20,9 +20,6 @@
     ],
     "wy": [
       "128k"
-    ],
-    "mg": [
-      "128k"
     ]
   },
   "verification": {
@@ -30,8 +27,7 @@
       "kg",
       "tx",
       "kw",
-      "wy",
-      "mg"
+      "wy"
     ],
     "quality": "128k",
     "samples": [
@@ -54,15 +50,6 @@
         "requested": false
       },
       {
-        "platform": "wy",
-        "quality": "128k",
-        "name": "知我",
-        "singer": "国风堂、哦漏",
-        "songId": 1394167216,
-        "index": 0,
-        "requested": true
-      },
-      {
         "platform": "kw",
         "quality": "128k",
         "name": "天外来物",
@@ -72,13 +59,13 @@
         "requested": false
       },
       {
-        "platform": "mg",
+        "platform": "wy",
         "quality": "128k",
-        "name": "稻香",
-        "singer": "周杰伦",
-        "songId": "697066",
+        "name": "知我",
+        "singer": "国风堂、哦漏",
+        "songId": 1394167216,
         "index": 0,
-        "requested": false
+        "requested": true
       },
       {
         "platform": "kg",
@@ -91,7 +78,7 @@
       }
     ],
     "check": "musicUrl + HTTP GET audio magic",
-    "testedAt": "2026-12-25T22:29:20.919Z",
+    "testedAt": "2026-12-26T21:24:23.812Z",
     "aggregateSamples": [
       {
         "platform": "kg",
@@ -130,15 +117,6 @@
         "requested": true
       },
       {
-        "platform": "mg",
-        "quality": "128k",
-        "name": "稻香",
-        "singer": "周杰伦",
-        "songId": "697066",
-        "index": 0,
-        "requested": false
-      },
-      {
         "platform": "kg",
         "quality": "128k",
         "name": "不死鸟",
@@ -159,13 +137,6 @@
     ]
   },
   "upstreams": [
-    {
-      "repository": "moxi5445/lx-music-cloud",
-      "commit": "9e0a1f63099f3e6d41056844b8a0cee2bc57f156",
-      "path": "members/hywmusic-gongyi.js",
-      "sha256": "ddff15ce12d98f593cb3681e234fff486a3046738f2f2b405aec467337f47cfb",
-      "updatedAt": "2026-12-25T11:14:23Z"
-    },
     {
       "repository": "pdone/lx-music-source",
       "commit": "6e1489f1657299c2276da6304f10a9a09370c84d",
@@ -188,18 +159,18 @@
       "updatedAt": "2026-10-26T14:16:41Z"
     },
     {
+      "repository": "moxi5445/lx-music-cloud",
+      "commit": "5bf995a7b6a44984dd379954a105ca30b4fed5ee",
+      "path": "members/lx-music-source-a98d06.js",
+      "sha256": "c5d582883d8400a54c19e444929abfd0d2778fa82cd561e712a85453e8302ba9",
+      "updatedAt": "2026-12-26T11:24:12Z"
+    },
+    {
       "repository": "cdyUuu/lx-music-xinghai-source",
       "commit": "d53fac9f92091e01bd9fdd2d105a5877dac7ffae",
       "path": "xinghai-music-sourcev2.3.12.js",
       "sha256": "79beb3d75be7d7a6bcf72dd903a58524c9547c5c859648f3cca0c1d8e1fd2c97",
       "updatedAt": "2026-08-24T09:50:23Z"
-    },
-    {
-      "repository": "moxi5445/lx-music-cloud",
-      "commit": "6ae3b659aa8c63d35c9140e95a9e2101f8d2b23e",
-      "path": "members/lxmusic-source-all-helloworldsource-e093f5.js",
-      "sha256": "32ff5f7b44c1d7d038cb548cb6fac0349befb538bdae26fb658684115e823427",
-      "updatedAt": "2026-12-24T11:10:13Z"
     },
     {
       "repository": "hwxlikemi/lxs",
@@ -209,18 +180,18 @@
       "updatedAt": "2026-05-02T07:51:47Z"
     },
     {
-      "repository": "pdone/lx-music-source",
-      "commit": "6e1489f1657299c2276da6304f10a9a09370c84d",
-      "path": "hyw/latest.js",
-      "sha256": "aed5c0cf66239f76781a68c03958bb940ba0c73b896f52c1a1b80b5c27b3a8ba",
-      "updatedAt": "2026-12-20T02:26:28Z"
+      "repository": "moxi5445/lx-music-cloud",
+      "commit": "9e0a1f63099f3e6d41056844b8a0cee2bc57f156",
+      "path": "members/hywmusic-gongyi.js",
+      "sha256": "ddff15ce12d98f593cb3681e234fff486a3046738f2f2b405aec467337f47cfb",
+      "updatedAt": "2026-12-25T11:14:23Z"
     },
     {
-      "repository": "max5h/lx-music-source",
-      "commit": "cbbfb2942edb7c96976a9dcba9e2b8143561d3fa",
-      "path": "qdy/latest.js",
-      "sha256": "213f73232562b528826dd97601e74212b517014e06fd614b28d8d8aa0dda400c",
-      "updatedAt": "2026-09-14T02:45:34Z"
+      "repository": "liuhao12344/cf-anheplayer",
+      "commit": "ef5fc2f272a6175614ce61c22f8bf8e4438ed653",
+      "path": "sources/shiyin-1.7.js",
+      "sha256": "c863622ab06eaae04d05a609ae3abd3ada6e1d1f6c11b0b7ca5db4c9f60d025b",
+      "updatedAt": "2026-12-24T05:01:02Z"
     },
     {
       "repository": "guoyue2010/lxmusic-",
@@ -231,10 +202,24 @@
     },
     {
       "repository": "max5h/lx-music-source",
-      "commit": "cbbfb2942edb7c96976a9dcba9e2b8143561d3fa",
+      "commit": "9ac1f5fefe2954c57a1a0e338e400fbb8d0bb728",
       "path": "xinghai/latest.js",
       "sha256": "807d6157e4fd7cdd05b8727efd73778b54a3b05a0b5e4c6bb28dedc0668e94e9",
       "updatedAt": "2026-10-19T13:57:54Z"
+    },
+    {
+      "repository": "pdone/lx-music-source",
+      "commit": "d078706ccc26956d9141044c6e5195ba8e833958",
+      "path": "allinone/latest.js",
+      "sha256": "6a967cc7cdccf99c3b9f398a9926ac8fe0a484664c2cbca45918a550a3aa56cc",
+      "updatedAt": "2026-12-26T09:26:34Z"
+    },
+    {
+      "repository": "ShaneLee-9/lx-music-source-merge",
+      "commit": "58012880255286e8eeafd2bf4c3ce18db417f597",
+      "path": "checked/独家音源-v9.js",
+      "sha256": "b20e5d4edaa6f3d3598aca724e179043b40ce287605c8f22f6056061b9ddd266",
+      "updatedAt": "2026-12-14T07:29:11Z"
     },
     {
       "repository": "ShaneLee-9/lx-music-source-merge",
@@ -244,18 +229,11 @@
       "updatedAt": "2026-12-21T02:37:14Z"
     },
     {
-      "repository": "ShaneLee-9/lx-music-source-merge",
-      "commit": "58012880255286e8eeafd2bf4c3ce18db417f597",
-      "path": "checked/星尘音源 V1.1.0.js",
-      "sha256": "ec53e8e43c8a1c0161b10cfe56746b344559c795c709c58f9a986e4d9c772113",
-      "updatedAt": "2026-12-09T02:27:51Z"
-    },
-    {
-      "repository": "guoyue2010/lxmusic-",
-      "commit": "ca867d37bb1e0da13e893bde35567c2c895f2381",
-      "path": "V260907/(推荐)裤佬SVIP音源（酷狗挂了）.js",
-      "sha256": "7ba2ca2c4b5ec2b0931f1a4f7f542a19e844f40f2765b661d0aee3b38e63ad4a",
-      "updatedAt": "2026-09-07T06:57:38Z"
+      "repository": "moxi5445/lx-music-cloud",
+      "commit": "5bf995a7b6a44984dd379954a105ca30b4fed5ee",
+      "path": "lx-cloud.js",
+      "sha256": "5f28d5b444a7c928677e88269cd4d6c20161f193b2b276f14b7f714f6f583b19",
+      "updatedAt": "2026-12-26T15:19:22Z"
     },
     {
       "repository": "6m7924wnwt-oss/wow-origin",
@@ -266,17 +244,10 @@
     },
     {
       "repository": "pdone/lx-music-source",
-      "commit": "6e1489f1657299c2276da6304f10a9a09370c84d",
+      "commit": "d078706ccc26956d9141044c6e5195ba8e833958",
       "path": "fish/latest.js",
-      "sha256": "33c2a263934bf915f091f5c8d0ec5439e3a40b6274727f41f76bb5b806ec271b",
-      "updatedAt": "2026-12-20T02:26:28Z"
-    },
-    {
-      "repository": "andylu78/lx-fish-source",
-      "commit": "c1faedf9e2f387aa8992ba6bd3bbc6470c4077fe",
-      "path": "fish_music.js",
-      "sha256": "6b2fcfdcae85d8f6fe7205a33cf4bc555dd560b97d4eecb2b422f237aeb1863b",
-      "updatedAt": "2026-12-23T22:30:09Z"
+      "sha256": "0324d943d4306937400567288608b03d892e7fad7d904fc83d86f86186d5b9af",
+      "updatedAt": "2026-12-24T13:30:40Z"
     },
     {
       "repository": "andylu78/lx-fish-source",
